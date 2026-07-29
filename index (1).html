@@ -1,0 +1,1306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Day One &middot; Cookie Crew Onboarding</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#16041F; --ink2:#22083049; --grape:#4A1D6A; --grape-lt:#7B3FA8; --grape-dk:#2E0F45;
+  --pink:#FF3D8E; --blue:#3FD0F0; --yellow:#FFC93C; --mint:#5BE5A6;
+  --dough:#E8C79A; --choc:#6B3F1D; --cream:#FFF6E9;
+  --disp:'Fredoka',system-ui,sans-serif; --body:'Nunito',system-ui,sans-serif; --mono:'Space Mono',monospace;
+  --rail:264px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+  font-family:var(--body); color:var(--cream); background:var(--ink);
+  min-height:100vh; -webkit-font-smoothing:antialiased; overflow-x:hidden;
+}
+body::before{
+  content:''; position:fixed; inset:0; z-index:0; pointer-events:none;
+  background:
+    radial-gradient(1px 1px at 12% 18%,rgba(255,255,255,.75),transparent),
+    radial-gradient(1px 1px at 78% 9%,rgba(255,255,255,.6),transparent),
+    radial-gradient(1.4px 1.4px at 44% 32%,rgba(255,255,255,.5),transparent),
+    radial-gradient(1px 1px at 88% 62%,rgba(255,255,255,.55),transparent),
+    radial-gradient(1px 1px at 26% 74%,rgba(255,255,255,.45),transparent),
+    radial-gradient(1.4px 1.4px at 62% 86%,rgba(255,255,255,.5),transparent),
+    radial-gradient(900px 620px at 82% -8%,rgba(123,63,168,.35),transparent 70%),
+    radial-gradient(700px 520px at 4% 96%,rgba(255,61,142,.16),transparent 70%);
+}
+.wrap{position:relative;z-index:1;display:flex;min-height:100vh}
+
+/* ---------- LEFT RAIL ---------- */
+.rail{
+  width:var(--rail); flex:0 0 var(--rail); background:rgba(46,15,69,.72);
+  backdrop-filter:blur(14px); border-right:1px solid rgba(255,255,255,.1);
+  padding:22px 16px; position:sticky; top:0; height:100vh; overflow-y:auto;
+}
+.brandmark{display:flex;align-items:center;gap:10px;margin-bottom:6px}
+.brandmark h1{font-family:var(--disp);font-size:19px;font-weight:700;letter-spacing:-.2px;line-height:1.05}
+.brandmark span{display:block;font-family:var(--mono);font-size:9px;letter-spacing:1.6px;color:var(--blue);text-transform:uppercase;margin-top:3px}
+
+/* moon progress: the signature element */
+.moonbox{margin:18px 0 8px;text-align:center}
+.moonbox svg{display:block;margin:0 auto}
+.moonlabel{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;color:var(--dough);margin-top:8px;text-transform:uppercase}
+.moonpct{font-family:var(--disp);font-size:26px;font-weight:700;color:var(--yellow);line-height:1}
+
+nav{margin-top:16px;display:flex;flex-direction:column;gap:2px}
+nav button{
+  display:flex;align-items:center;gap:10px;width:100%;text-align:left;cursor:pointer;
+  background:none;border:0;color:rgba(255,246,233,.62); font-family:var(--body);
+  font-size:13px;font-weight:600;padding:9px 10px;border-radius:9px;transition:.16s;
+}
+nav button:hover{background:rgba(255,255,255,.07);color:var(--cream)}
+nav button.on{background:linear-gradient(90deg,var(--pink),transparent 92%);color:#fff}
+nav button .dot{
+  width:19px;height:19px;flex:0 0 19px;border-radius:50%;border:2px solid rgba(255,255,255,.3);
+  display:grid;place-items:center;font-size:9px;font-family:var(--mono);transition:.16s
+}
+nav button.on .dot{border-color:#fff;background:#fff;color:var(--pink)}
+nav button.done .dot{border-color:var(--mint);background:var(--mint);color:var(--ink)}
+.railfoot{margin-top:20px;padding-top:14px;border-top:1px solid rgba(255,255,255,.11)}
+.ghost{
+  width:100%;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);
+  color:var(--cream);font-family:var(--body);font-weight:700;font-size:12px;
+  padding:10px;border-radius:9px;cursor:pointer;transition:.16s
+}
+.ghost:hover{background:var(--blue);color:var(--ink);border-color:var(--blue)}
+
+/* ---------- STAGE ---------- */
+.stage{flex:1;min-width:0;padding:40px 44px 90px;max-width:1080px}
+.slide{display:none;animation:rise .42s cubic-bezier(.2,.8,.3,1)}
+.slide.live{display:block}
+@keyframes rise{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+.eyebrow{
+  font-family:var(--mono);font-size:11px;letter-spacing:2.4px;text-transform:uppercase;
+  color:var(--blue);margin-bottom:12px;display:flex;align-items:center;gap:9px
+}
+.eyebrow::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,rgba(63,208,240,.55),transparent)}
+h2{font-family:var(--disp);font-size:clamp(30px,4.4vw,48px);font-weight:700;line-height:1.04;letter-spacing:-1px;margin-bottom:14px}
+h3{font-family:var(--disp);font-size:21px;font-weight:600;margin-bottom:9px}
+.lede{font-size:17px;line-height:1.62;color:rgba(255,246,233,.86);max-width:62ch;margin-bottom:22px}
+p{line-height:1.62;color:rgba(255,246,233,.82)}
+.hl{color:var(--yellow);font-weight:800}
+.card{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:22px}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px}
+
+/* objectives */
+.obj{background:rgba(63,208,240,.09);border:1px solid rgba(63,208,240,.34);border-radius:14px;padding:18px 20px;margin-bottom:24px}
+.obj h4{font-family:var(--mono);font-size:10px;letter-spacing:2px;color:var(--blue);text-transform:uppercase;margin-bottom:10px}
+.obj li{list-style:none;padding-left:22px;position:relative;margin-bottom:6px;font-size:14.5px;line-height:1.5}
+.obj li::before{content:'';position:absolute;left:2px;top:8px;width:8px;height:8px;border-radius:50%;background:var(--blue)}
+
+/* value flip cards */
+.vcard{perspective:1000px;height:172px;cursor:pointer}
+.vinner{position:relative;width:100%;height:100%;transition:transform .6s cubic-bezier(.4,.2,.2,1);transform-style:preserve-3d}
+.vcard.flip .vinner{transform:rotateY(180deg)}
+.vface{position:absolute;inset:0;backface-visibility:hidden;border-radius:16px;padding:18px;display:flex;flex-direction:column;justify-content:center;border:1px solid rgba(255,255,255,.16)}
+.vfront{background:linear-gradient(150deg,var(--grape),var(--grape-dk))}
+.vback{background:linear-gradient(150deg,var(--pink),#B7215F);transform:rotateY(180deg)}
+.vface h3{font-size:19px;margin-bottom:6px}
+.vface p{font-size:13.5px;line-height:1.5;color:rgba(255,255,255,.93)}
+.vtag{font-family:var(--mono);font-size:9px;letter-spacing:1.4px;color:var(--yellow);text-transform:uppercase;margin-bottom:8px}
+.flipnote{font-family:var(--mono);font-size:10px;color:rgba(255,246,233,.5);margin-top:6px}
+
+/* timeline */
+.tl{position:relative;padding-left:30px;margin-top:8px}
+.tl::before{content:'';position:absolute;left:9px;top:6px;bottom:6px;width:2px;background:linear-gradient(180deg,var(--yellow),var(--pink),var(--blue))}
+.tlrow{position:relative;margin-bottom:14px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);border-radius:13px;padding:14px 16px 14px 18px}
+.tlrow::before{content:'';position:absolute;left:-26px;top:20px;width:12px;height:12px;border-radius:50%;background:var(--yellow);border:2.5px solid var(--ink)}
+.tltime{font-family:var(--mono);font-size:11.5px;color:var(--yellow);font-weight:700;letter-spacing:.6px}
+.tlrow h4{font-family:var(--disp);font-size:16.5px;font-weight:600;margin:3px 0 5px}
+.tlrow p{font-size:13.5px;line-height:1.52}
+.who{display:inline-block;font-family:var(--mono);font-size:9.5px;letter-spacing:1px;text-transform:uppercase;padding:3px 8px;border-radius:20px;margin-top:8px;background:rgba(63,208,240,.16);color:var(--blue);border:1px solid rgba(63,208,240,.35)}
+/* register simulator */
+.pos{display:grid;grid-template-columns:1.5fr 1fr;gap:16px;margin-top:8px}
+@media(max-width:820px){.pos{grid-template-columns:1fr}}
+.posbody{background:#0E0316;border:2px solid var(--grape-lt);border-radius:16px;padding:16px}
+.posstep{font-family:var(--mono);font-size:10px;letter-spacing:1.6px;color:var(--blue);text-transform:uppercase;margin-bottom:6px}
+.posq{font-family:var(--disp);font-size:19px;font-weight:600;margin-bottom:14px;line-height:1.28}
+.keys{display:grid;grid-template-columns:repeat(auto-fit,minmax(128px,1fr));gap:9px}
+.key{
+  background:linear-gradient(160deg,var(--grape-lt),var(--grape));border:1px solid rgba(255,255,255,.22);
+  color:#fff;border-radius:11px;padding:13px 11px;font-family:var(--body);font-weight:700;font-size:13.5px;
+  cursor:pointer;transition:.14s;text-align:left;line-height:1.3
+}
+.key:hover:not(:disabled){transform:translateY(-2px);border-color:var(--yellow);box-shadow:0 6px 18px rgba(255,201,60,.2)}
+.key:disabled{cursor:default;opacity:.55}
+.key.right{background:linear-gradient(160deg,var(--mint),#1F9C68);color:var(--ink)}
+.key.wrong{background:linear-gradient(160deg,#FF6B6B,#B02A2A)}
+.fb{margin-top:12px;padding:12px 14px;border-radius:11px;font-size:13.5px;line-height:1.55;display:none}
+.fb.show{display:block;animation:rise .3s}
+.fb.good{background:rgba(91,229,166,.13);border:1px solid rgba(91,229,166,.4);color:#C9FFE8}
+.fb.bad{background:rgba(255,107,107,.13);border:1px solid rgba(255,107,107,.4);color:#FFD9D9}
+.ticket{background:var(--cream);color:#2A1508;border-radius:12px;padding:16px;font-family:var(--mono);font-size:12px;box-shadow:0 10px 30px rgba(0,0,0,.4)}
+.ticket h4{font-family:var(--mono);font-size:12px;text-align:center;letter-spacing:1.4px;border-bottom:1.5px dashed #B79B77;padding-bottom:9px;margin-bottom:10px;color:#2A1508}
+.tline{display:flex;justify-content:space-between;padding:3px 0;color:#4A3320}
+.tline.tot{border-top:1.5px dashed #B79B77;margin-top:8px;padding-top:8px;font-weight:700;color:#2A1508}
+.tempty{text-align:center;color:#9A8368;padding:16px 0;font-size:11px;line-height:1.7}
+
+/* SOP */
+.sop{background:var(--cream);color:#2A1508;border-radius:16px;padding:26px 28px;font-family:var(--body)}
+.sop h3,.sop h4{color:#3D1258;font-family:var(--disp)}
+.sophead{border-bottom:3px solid var(--grape);padding-bottom:12px;margin-bottom:16px;display:flex;justify-content:space-between;align-items:flex-end;gap:14px;flex-wrap:wrap}
+.sophead h3{font-size:22px}
+.sopmeta{font-family:var(--mono);font-size:10px;color:#6B5238;line-height:1.7;text-align:right}
+.sopstep{display:flex;gap:14px;padding:11px 0;border-bottom:1px solid #E3D3BC}
+.sopnum{flex:0 0 27px;height:27px;border-radius:50%;background:var(--grape);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:12px;font-weight:700}
+.sopstep p{color:#3A2716;font-size:14px;line-height:1.55}
+.sopstep strong{color:#2A1508}
+.warn{background:#FFF0D4;border-left:4px solid #E09B00;padding:12px 15px;border-radius:0 9px 9px 0;margin-top:14px;font-size:13.5px;color:#4A3320;line-height:1.55}
+
+/* quiz */
+.qz{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px;margin-bottom:14px}
+.qz h4{font-family:var(--disp);font-size:17px;font-weight:600;margin-bottom:12px;line-height:1.35}
+.opts{display:flex;flex-direction:column;gap:8px}
+.opt{
+  text-align:left;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.16);color:var(--cream);
+  padding:12px 15px;border-radius:11px;cursor:pointer;font-family:var(--body);font-size:14px;transition:.14s;line-height:1.45
+}
+.opt:hover:not(:disabled){background:rgba(255,255,255,.12);border-color:var(--blue)}
+.opt:disabled{cursor:default}
+.opt.right{background:rgba(91,229,166,.2);border-color:var(--mint);color:#D6FFEE}
+.opt.wrong{background:rgba(255,107,107,.18);border-color:#FF6B6B;color:#FFD9D9}
+
+/* misc */
+.stat{background:linear-gradient(150deg,rgba(255,61,142,.16),rgba(74,29,106,.3));border:1px solid rgba(255,61,142,.34);border-radius:14px;padding:18px}
+.statnum{font-family:var(--disp);font-size:34px;font-weight:700;color:var(--pink);line-height:1}
+.statlab{font-size:13px;color:rgba(255,246,233,.8);margin-top:5px;line-height:1.45}
+.zone{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.13);border-radius:14px;padding:17px;border-top:3px solid var(--yellow)}
+.zone:nth-child(2){border-top-color:var(--pink)}
+.zone:nth-child(3){border-top-color:var(--blue)}
+.zone:nth-child(4){border-top-color:var(--mint)}
+.zone h4{font-family:var(--disp);font-size:16px;margin-bottom:7px}
+.zone p{font-size:13.5px;line-height:1.5}
+.crew{text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:18px 14px}
+.crew h4{font-family:var(--disp);font-size:17px;margin:10px 0 2px}
+.crewrole{font-family:var(--mono);font-size:9.5px;letter-spacing:1.2px;color:var(--yellow);text-transform:uppercase;margin-bottom:8px}
+.crew p{font-size:13px;line-height:1.5}
+.nav2{display:flex;justify-content:space-between;gap:12px;margin-top:34px;padding-top:20px;border-top:1px solid rgba(255,255,255,.12)}
+.btn{
+  background:linear-gradient(135deg,var(--pink),#C41E68);color:#fff;border:0;border-radius:11px;
+  padding:13px 26px;font-family:var(--disp);font-weight:600;font-size:15px;cursor:pointer;transition:.16s
+}
+.btn:hover{transform:translateY(-2px);box-shadow:0 8px 22px rgba(255,61,142,.34)}
+.btn.alt{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2)}
+.btn:disabled{opacity:.35;cursor:default;transform:none;box-shadow:none}
+
+/* cover */
+.cover{text-align:center;padding:34px 0 10px}
+.cover h2{font-size:clamp(38px,7vw,74px);margin:16px 0 10px}
+.cover .lede{margin:0 auto 26px}
+.badge{display:inline-block;font-family:var(--mono);font-size:10.5px;letter-spacing:2.2px;text-transform:uppercase;padding:7px 15px;border-radius:30px;background:rgba(255,201,60,.14);border:1px solid rgba(255,201,60,.42);color:var(--yellow)}
+
+/* design doc drawer */
+.drawer{position:fixed;inset:0;background:rgba(8,2,12,.82);backdrop-filter:blur(8px);z-index:60;display:none;overflow-y:auto;padding:34px 20px}
+.drawer.open{display:block}
+.dpanel{max-width:900px;margin:0 auto;background:#1D0729;border:1px solid rgba(255,255,255,.17);border-radius:20px;padding:32px}
+.dpanel h3{font-size:25px;margin-bottom:4px}
+.dsec{border-top:1px solid rgba(255,255,255,.12);padding-top:16px;margin-top:18px}
+.dsec h4{font-family:var(--mono);font-size:10.5px;letter-spacing:2px;color:var(--yellow);text-transform:uppercase;margin-bottom:10px}
+.dsec li{list-style:none;padding-left:20px;position:relative;margin-bottom:7px;font-size:14px;line-height:1.55;color:rgba(255,246,233,.85)}
+.dsec li::before{content:'▸';position:absolute;left:0;color:var(--pink)}
+.dclose{position:absolute;top:18px;right:22px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);color:var(--cream);width:34px;height:34px;border-radius:50%;cursor:pointer;font-size:17px}
+table{width:100%;border-collapse:collapse;font-size:13.5px;margin-top:6px}
+th,td{text-align:left;padding:9px 10px;border-bottom:1px solid rgba(255,255,255,.11);vertical-align:top;line-height:1.5}
+th{font-family:var(--mono);font-size:10px;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue)}
+td{color:rgba(255,246,233,.84)}
+
+.mobonly{display:none}
+@media(max-width:880px){
+  .wrap{flex-direction:column}
+  .rail{width:100%;flex:none;height:auto;position:relative;padding:14px}
+  nav{flex-direction:row;flex-wrap:wrap;gap:6px}
+  nav button{width:auto;font-size:12px;padding:7px 11px}
+  nav button span.lbl{display:none}
+  .moonbox{display:flex;align-items:center;justify-content:center;gap:14px;margin:10px 0}
+  .stage{padding:26px 18px 70px}
+  .pos{grid-template-columns:1fr}
+}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+@media print{
+  body{background:#fff;color:#000}
+  .rail,.nav2,.drawer{display:none!important}
+  .slide{display:block!important}
+  .sop{box-shadow:none}
+}
+/* ---------- scenario scene ---------- */
+.scene-wrap{border-radius:18px;overflow:hidden;border:1px solid rgba(255,255,255,.16);box-shadow:0 16px 40px rgba(0,0,0,.42)}
+.scene{display:block;width:100%;height:auto}
+.face{transform-box:fill-box;transform-origin:center;transition:transform .34s cubic-bezier(.3,.9,.3,1)}
+#cMouth,#wMouth{transition:d .34s ease}
+#cCheekL,#cCheekR,#bub{transition:opacity .4s ease}
+#cEyeL,#cEyeR{transform-box:fill-box;transform-origin:center;transition:transform .34s ease}
+#cust{transition:transform .9s cubic-bezier(.22,.9,.3,1),opacity .7s ease}
+#cust.away{transform:translateX(190px);opacity:0}
+#worker{transform-box:fill-box;transform-origin:center bottom;transition:transform .3s ease}
+#worker.lean{transform:translateY(-4px)}
+@media (prefers-reduced-motion:reduce){#cust,.face,#cMouth,#wMouth,#worker{transition:none!important}}
+
+/* ---------- certificate ---------- */
+.certwrap{display:grid;grid-template-columns:270px 1fr;gap:26px;align-items:center;margin-top:10px}
+@media(max-width:820px){.certwrap{grid-template-columns:1fr}.certside{order:2}}
+.certbadge svg{width:100%;max-width:340px;height:auto;display:block;margin:0 auto;
+  filter:drop-shadow(0 16px 34px rgba(0,0,0,.5)) drop-shadow(0 0 26px rgba(255,201,60,.18))}
+.certside{background:rgba(255,255,255,.055);border:1px solid rgba(255,255,255,.14);border-radius:16px;padding:20px;text-align:left}
+.nlabel{display:block;font-family:var(--mono);font-size:10px;letter-spacing:1.7px;text-transform:uppercase;color:var(--blue);margin-bottom:7px}
+.nin{width:100%;background:rgba(0,0,0,.32);border:1px solid rgba(255,255,255,.22);border-radius:10px;
+  color:var(--cream);font-family:var(--disp);font-size:16px;font-weight:600;padding:11px 13px;outline:none}
+.nin:focus{border-color:var(--yellow);box-shadow:0 0 0 3px rgba(255,201,60,.18)}
+.nin::placeholder{color:rgba(255,246,233,.34);font-weight:400}
+.nhint{font-size:11.5px;color:rgba(255,246,233,.5);margin-top:7px;line-height:1.45}
+.certmeta{margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.13)}
+.cmrow{display:flex;justify-content:space-between;padding:5px 0;font-size:12.5px}
+.cmrow span{color:rgba(255,246,233,.6);font-family:var(--mono);font-size:10.5px;letter-spacing:1.1px;text-transform:uppercase}
+.cmrow b{color:var(--yellow);font-family:var(--mono);font-size:11.5px}
+#glint{animation:sweep 4.6s ease-in-out infinite}
+@keyframes sweep{0%,68%{transform:rotate(18deg) translateX(0)}100%{transform:rotate(18deg) translateX(420px)}}
+
+/* ---------- manager send-off ---------- */
+.mgrwrap{display:grid;grid-template-columns:190px 1fr;gap:22px;align-items:start}
+@media(max-width:760px){.mgrwrap{grid-template-columns:1fr}.mgrchar{max-width:172px;margin:0 auto}}
+.mgrchar{text-align:center;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.13);border-radius:16px;padding:14px}
+.mgrchar svg{width:100%;height:auto}
+.corpname{font-family:var(--disp);font-size:17px;font-weight:600;margin-top:4px}
+.corprole{font-family:var(--mono);font-size:9.5px;letter-spacing:1.1px;color:var(--yellow);text-transform:uppercase;line-height:1.6;margin-top:4px}
+.mgrmsg{background:linear-gradient(150deg,rgba(63,208,240,.09),rgba(74,29,106,.28));
+  border:1px solid rgba(63,208,240,.3);border-radius:16px;padding:20px 24px 22px;position:relative;display:flex;flex-direction:column}
+.mgrmsg::before{content:'';position:absolute;left:-9px;top:40px;width:17px;height:17px;
+  background:rgba(28,10,42,.98);border-left:1px solid rgba(63,208,240,.3);border-bottom:1px solid rgba(63,208,240,.3);transform:rotate(45deg)}
+@media(max-width:760px){.mgrmsg::before{display:none}}
+.capbarwrap{height:3px;background:rgba(255,255,255,.14);border-radius:2px;overflow:hidden;margin-bottom:14px}
+.capbar{height:100%;width:0;background:linear-gradient(90deg,var(--blue),var(--yellow));transition:width .35s ease}
+.captop{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.capnum{font-family:var(--mono);font-size:10.5px;letter-spacing:1.4px;color:var(--blue)}
+.captog{font-family:var(--mono);font-size:10.5px;letter-spacing:1.1px;color:rgba(255,246,233,.68);display:flex;align-items:center;gap:6px;cursor:pointer;text-transform:uppercase}
+.captog input{accent-color:var(--pink);cursor:pointer}
+.captext{font-size:17.5px;line-height:1.62;color:var(--cream);min-height:112px;display:flex;align-items:center;font-weight:600}
+.capctl{display:flex;gap:9px;align-items:center;justify-content:center;margin-top:6px}
+.cbtn{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.2);color:var(--cream);
+  width:40px;height:40px;border-radius:10px;cursor:pointer;font-size:14px;transition:.15s}
+.cbtn:hover:not(:disabled){background:var(--blue);color:var(--ink);border-color:var(--blue)}
+.cbtn:disabled{opacity:.3;cursor:default}
+.capnote{font-size:11.5px;color:rgba(255,246,233,.5);text-align:center;margin-top:10px;line-height:1.5;min-height:16px}
+.tscript{margin-top:14px;border-top:1px solid rgba(255,255,255,.13);padding-top:12px}
+.tscript summary{font-family:var(--mono);font-size:10.5px;letter-spacing:1.3px;text-transform:uppercase;color:var(--blue);cursor:pointer}
+.tscript div{margin-top:10px;font-size:13.5px;line-height:1.7;color:rgba(255,246,233,.78)}
+.tscript p{margin-bottom:7px}
+#mMouth{transition:d .1s linear}
+#mEyeL,#mEyeR{transform-box:fill-box;transform-origin:center;animation:blink 4.2s infinite}
+#mWave{transition:opacity .25s}
+.speaking #mWave{opacity:1;animation:wv 1s infinite}
+@keyframes blink{0%,95%,100%{transform:scaleY(1)}97.5%{transform:scaleY(.1)}}
+@keyframes wv{0%,100%{opacity:.45}50%{opacity:1}}
+@media (prefers-reduced-motion:reduce){#glint,#mEyeL,#mEyeR,.speaking #mWave{animation:none}}
+
+</style>
+</head>
+<body>
+<div class="wrap">
+<aside class="rail">
+  <div class="brandmark">
+    <svg width="34" height="34" viewBox="0 0 40 40" aria-hidden="true">
+      <circle cx="20" cy="20" r="19" fill="#4A1D6A" stroke="#FFC93C" stroke-width="2"/>
+      <circle cx="20" cy="20" r="11" fill="#D9A566"/>
+      <circle cx="16" cy="17" r="2.1" fill="#5A3316"/><circle cx="24" cy="21" r="1.8" fill="#5A3316"/>
+      <circle cx="18" cy="24" r="1.6" fill="#5A3316"/><circle cx="24" cy="14" r="1.4" fill="#5A3316"/>
+    </svg>
+    <div><h1>Day One</h1><span>Cookie Crew</span></div>
+  </div>
+
+  <div class="moonbox">
+    <svg width="88" height="88" viewBox="0 0 100 100" aria-hidden="true">
+      <circle cx="50" cy="50" r="42" fill="none" stroke="rgba(255,255,255,.14)" stroke-width="7"/>
+      <circle id="moonArc" cx="50" cy="50" r="42" fill="none" stroke="#FFC93C" stroke-width="7"
+        stroke-linecap="round" stroke-dasharray="264" stroke-dashoffset="264"
+        transform="rotate(-90 50 50)" style="transition:stroke-dashoffset .55s cubic-bezier(.3,.9,.3,1)"/>
+      <circle cx="50" cy="50" r="30" fill="#2E0F45"/>
+      <circle cx="50" cy="50" r="21" fill="#D9A566" opacity=".92"/>
+      <circle cx="44" cy="45" r="3" fill="#6B3F1D"/><circle cx="56" cy="52" r="2.6" fill="#6B3F1D"/>
+      <circle cx="47" cy="57" r="2.2" fill="#6B3F1D"/>
+    </svg>
+    <div>
+      <div class="moonpct" id="pct">0%</div>
+      <div class="moonlabel">Complete</div>
+    </div>
+  </div>
+
+  <nav id="nav"></nav>
+
+  <div class="railfoot">
+    <button class="ghost" onclick="openDoc()">View design document</button>
+  </div>
+</aside>
+
+<main class="stage">
+
+<!-- 0 COVER -->
+<section class="slide live" data-t="Start">
+  <div class="cover">
+    <span class="badge">Insomnia Cookies &middot; Store Onboarding</span>
+    <h2>You made it.<br>Welcome to the crew.</h2>
+    <p class="lede">Before your first shift, take twenty minutes with this. You will meet your team, walk the store, learn the register, and know exactly what day one looks like before you ever set foot behind the counter.</p>
+    <svg width="300" height="130" viewBox="0 0 300 130" aria-hidden="true" style="margin:0 auto 22px;display:block">
+      <ellipse cx="150" cy="118" rx="120" ry="9" fill="rgba(0,0,0,.35)"/>
+      <g><circle cx="70" cy="66" r="34" fill="#E0AC6E"/><circle cx="58" cy="56" r="4.6" fill="#6B3F1D"/><circle cx="82" cy="62" r="4" fill="#6B3F1D"/><circle cx="66" cy="80" r="3.6" fill="#6B3F1D"/>
+        <circle cx="60" cy="68" r="4.2" fill="#fff"/><circle cx="80" cy="72" r="4.2" fill="#fff"/><circle cx="61" cy="69" r="2.2" fill="#16041F"/><circle cx="81" cy="73" r="2.2" fill="#16041F"/>
+        <path d="M64 84 Q71 92 80 84" stroke="#16041F" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+      <g><circle cx="150" cy="58" r="42" fill="#D9A566"/><circle cx="136" cy="46" r="5.4" fill="#6B3F1D"/><circle cx="166" cy="54" r="4.8" fill="#6B3F1D"/><circle cx="144" cy="74" r="4.4" fill="#6B3F1D"/><circle cx="168" cy="76" r="3.8" fill="#6B3F1D"/>
+        <circle cx="139" cy="60" r="5.2" fill="#fff"/><circle cx="161" cy="63" r="5.2" fill="#fff"/><circle cx="140" cy="61" r="2.7" fill="#16041F"/><circle cx="162" cy="64" r="2.7" fill="#16041F"/>
+        <path d="M141 78 Q151 89 162 77" stroke="#16041F" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <path d="M126 24 Q150 6 174 24 L172 32 Q150 20 128 32 Z" fill="#fff"/></g>
+      <g><circle cx="230" cy="66" r="34" fill="#E0AC6E"/><circle cx="220" cy="56" r="4.6" fill="#6B3F1D"/><circle cx="242" cy="64" r="4" fill="#6B3F1D"/><circle cx="228" cy="80" r="3.6" fill="#6B3F1D"/>
+        <circle cx="220" cy="68" r="4.2" fill="#fff"/><circle cx="240" cy="70" r="4.2" fill="#fff"/><circle cx="221" cy="69" r="2.2" fill="#16041F"/><circle cx="241" cy="71" r="2.2" fill="#16041F"/>
+        <path d="M223 83 Q230 91 239 83" stroke="#16041F" stroke-width="2.6" fill="none" stroke-linecap="round"/></g>
+    </svg>
+    <button class="btn" onclick="go(1)">Start your onboarding</button>
+  </div>
+</section>
+
+<!-- 1 WELCOME -->
+<section class="slide" data-t="Welcome">
+  <div class="eyebrow">Module 1 of 8</div>
+  <h2>First, the important part</h2>
+  <p class="lede">Someone read your application, talked to you, and decided you were the person they wanted at the front of their store. That decision is already made. Nothing about day one is a test you can fail.</p>
+  <div class="obj">
+    <h4>By the end of this module you will be able to</h4>
+    <ul>
+      <li>Describe what Insomnia Cookies does and where it came from</li>
+      <li>Name the six values and give one example of each in a store</li>
+      <li>Walk through your first shift hour by hour before it happens</li>
+      <li>Take a walk-in order on the register from greeting to receipt</li>
+      <li>Follow the register SOP without needing to ask</li>
+    </ul>
+  </div>
+  <div class="grid2">
+    <div class="card">
+      <h3>What to bring</h3>
+      <p>Closed-toe non-slip shoes, your ID and paperwork if you have not turned it in, a water bottle, and a phone charger. Everything else, including your shirt, is waiting for you at the store.</p>
+    </div>
+    <div class="card">
+      <h3>What not to worry about</h3>
+      <p>Memorizing the menu. Being fast on the register. Knowing where anything is. All three of those come from doing the job, and nobody expects them on day one.</p>
+    </div>
+  </div>
+  <div class="nav2"><button class="btn alt" onclick="go(0)">Back</button><button class="btn" onclick="go(2)">Where we came from</button></div>
+</section>
+
+<!-- 2 STORY + MISSION -->
+<section class="slide" data-t="Our story">
+  <div class="eyebrow">Module 2 of 8 &middot; Mission</div>
+  <h2>It started in a dorm room</h2>
+  <p class="lede">In 2003 a University of Pennsylvania student named Seth Berkowitz wanted a warm cookie late at night and could not find anywhere to get one. So he started baking them and delivering them himself. That is the whole origin story, and it still explains almost everything about how the company works.</p>
+  <div class="grid3" style="margin-bottom:22px">
+    <div class="stat"><div class="statnum">2003</div><div class="statlab">Founded in a UPenn dorm room</div></div>
+    <div class="stat"><div class="statnum">3 AM</div><div class="statlab">How late our doors stay open</div></div>
+    <div class="stat"><div class="statnum">Philly</div><div class="statlab">Home of our support center</div></div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--yellow)">
+    <h3>What we actually sell</h3>
+    <p>Warm cookies delivered to the door, and everything that comes with them. The product is the cookie. The reason people come back is that it showed up warm, correct, and from someone who seemed glad they walked in. That second part is your job.</p>
+  </div>
+  <div class="card" style="margin-top:16px">
+    <h3>Why "Insomniac"</h3>
+    <p>It is what we call each other. Customers who order at midnight are Insomniacs. So is the person baking, the person driving, and the person in Philadelphia planning next quarter's menu. When you see it on a schedule or a sign, it means you.</p>
+  </div>
+  <div class="nav2"><button class="btn alt" onclick="go(1)">Back</button><button class="btn" onclick="go(3)">The six values</button></div>
+</section>
+
+<!-- 3 VALUES -->
+<section class="slide" data-t="Our values">
+  <div class="eyebrow">Module 3 of 8 &middot; Values</div>
+  <h2>Six values, and what each one looks like on a Tuesday</h2>
+  <p class="lede">Values are easy to put on a wall and hard to recognize in a real shift. Tap each card to see what it actually looks like behind the counter.</p>
+  <div class="grid3" id="vals"></div>
+  <p class="flipnote">Tap a card to flip it.</p>
+  <div class="nav2"><button class="btn alt" onclick="go(2)">Back</button><button class="btn" onclick="go(4)">Meet the crew</button></div>
+</section>
+
+<!-- 4 CREW -->
+<section class="slide" data-t="Your crew">
+  <div class="eyebrow">Module 4 of 8 &middot; People</div>
+  <h2>Who you will be standing next to</h2>
+  <p class="lede">Every store runs on four roles. On a normal night you will work with all of them. Here is who does what, so you know who to ask.</p>
+  <div class="grid2" id="crew"></div>
+  <div class="card" style="margin-top:18px;border-left:4px solid var(--pink)">
+    <h3>Your day-one buddy</h3>
+    <p>Before your shift, your manager assigns you one named person as your buddy for the whole shift. They are your first stop for every question. You will meet them in the first ten minutes and you will not be handed off to someone else halfway through.</p>
+  </div>
+  <div class="nav2"><button class="btn alt" onclick="go(3)">Back</button><button class="btn" onclick="go(5)">Your first day</button></div>
+</section>
+<!-- 5 ITINERARY -->
+<section class="slide" data-t="First day">
+  <div class="eyebrow">Module 5 of 8 &middot; Schedule</div>
+  <h2>Your first shift, hour by hour</h2>
+  <p class="lede">This is the full itinerary. Your manager works from the same one, so nothing here should be a surprise to either of you. Times shift with your store's schedule, but the order does not.</p>
+  <div class="tl" id="tl"></div>
+  <div class="card" style="margin-top:8px;border-left:4px solid var(--mint)">
+    <h3>You are not closing on day one</h3>
+    <p>Your first shift ends before close. Closing procedures, cash drop, and the deep clean are a separate session on your third or fourth shift, once the basics feel normal.</p>
+  </div>
+  <div class="nav2"><button class="btn alt" onclick="go(4)">Back</button><button class="btn" onclick="go(6)">Walk the store</button></div>
+</section>
+
+<!-- 6 ZONES -->
+<section class="slide" data-t="The store">
+  <div class="eyebrow">Module 6 of 8 &middot; Layout</div>
+  <h2>Four zones, and how an order moves through them</h2>
+  <p class="lede">Every store is laid out a little differently, but every store has these four zones and orders always travel in the same direction through them.</p>
+  <div class="grid2" style="margin-bottom:18px">
+    <div class="zone"><h4>1 &middot; The Counter</h4><p>Where you greet, take the order, ring it in, and hand it over. This is where you will spend most of day one. The register lives here and so does the customer's first impression.</p></div>
+    <div class="zone"><h4>2 &middot; The Oven Line</h4><p>Where cookies get baked to order. Trays, timers, and the scoop for ice cream. Warm is the whole product, so nothing sits here longer than it has to.</p></div>
+    <div class="zone"><h4>3 &middot; Pack &amp; Stage</h4><p>Boxes, tins, sleeves, and bags. Delivery orders get checked against the ticket here before they leave. This is the last chance to catch a wrong order.</p></div>
+    <div class="zone"><h4>4 &middot; Dispatch</h4><p>Where drivers pick up and head out. Orders are staged in the order they go out, not the order they were made.</p></div>
+  </div>
+  <div class="card" style="border-left:4px solid var(--blue)">
+    <h3>The one rule that ties them together</h3>
+    <p>An order is not done when it is baked. It is done when it is <span class="hl">warm, correct, and out the door</span>. If any of those three is missing, it goes back a zone. Nobody will be annoyed with you for catching it. They will be annoyed if a customer catches it.</p>
+  </div>
+  <div class="nav2"><button class="btn alt" onclick="go(5)">Back</button><button class="btn" onclick="go(7)">Learn the register</button></div>
+</section>
+
+<!-- 7 REGISTER SIM -->
+<section class="slide" data-t="The register">
+  <div class="eyebrow">Module 7 of 8 &middot; Practice</div>
+  <h2>Take a real order</h2>
+  <p class="lede">A customer just walked in. Work through the order the way you would on a live register. Pick the best next action at each step. You cannot break anything and you can restart as many times as you want.</p>
+  <div class="pos">
+    <div class="posbody">
+      <div class="posstep" id="stepLbl">Step 1 of 6</div>
+      <div class="posq" id="stepQ">Loading...</div>
+      <div class="keys" id="keys"></div>
+      <div class="fb" id="fb"></div>
+    </div>
+    <div class="ticket">
+      <h4>ORDER TICKET</h4>
+      <div id="ticket"><div class="tempty">No items yet.<br>Ring the order to build the ticket.</div></div>
+    </div>
+  </div>
+  <div class="nav2"><button class="btn alt" onclick="go(6)">Back</button><button class="btn" onclick="go(8)">Get the written SOP</button></div>
+</section>
+
+<!-- 8 SOP -->
+<section class="slide" data-t="Register SOP">
+  <div class="eyebrow">Module 8 of 8 &middot; Job aid</div>
+  <h2>Register SOP</h2>
+  <p class="lede">Print this or keep it on your phone. It is the same nine steps you just practiced, in the order you do them, with the two things that most often go wrong called out at the bottom.</p>
+  <div class="sop">
+    <div class="sophead">
+      <div><h3>SOP-CC-001 &middot; Walk-In Order at the Register</h3>
+        <p style="color:#6B5238;font-size:13px;margin-top:4px">Audience: Cookie Crew &middot; Certify by: end of shift 2</p></div>
+      <div class="sopmeta">Version 1.0<br>Owner: Store Ops Manager<br>Review: every 6 months</div>
+    </div>
+    <div id="sopsteps"></div>
+    <div class="warn"><strong>Cash drawer:</strong> count back change out loud to the customer before it leaves your hand. Shortages and overages are both tracked, and counting aloud is what prevents almost all of them.</div>
+    <div class="warn" style="border-left-color:#C4326D"><strong>Allergies:</strong> if a customer mentions any allergy, stop and get a shift leader before you continue the order. Do not guess and do not read ingredients from memory. This one is never your call to make alone.</div>
+    <div style="margin-top:18px;padding-top:14px;border-top:2px solid #E3D3BC;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px">
+      <div style="font-family:var(--mono);font-size:11px;color:#6B5238">Trainee signature ______________________ Date __________</div>
+      <div style="font-family:var(--mono);font-size:11px;color:#6B5238">Verified by ______________________ Date __________</div>
+    </div>
+  </div>
+  <div style="margin-top:14px"><button class="btn alt" onclick="window.print()">Print this SOP</button></div>
+  <div class="nav2"><button class="btn alt" onclick="go(7)">Back</button><button class="btn" onclick="go(9)">Knowledge check</button></div>
+</section>
+
+<!-- 9 QUIZ -->
+<section class="slide" data-t="Knowledge check">
+  <div class="eyebrow">Knowledge check</div>
+  <h2>Five quick questions</h2>
+  <p class="lede">This is not graded and it does not go in your file. It exists so you know what stuck and what to ask your buddy about in the first ten minutes.</p>
+  <div id="quiz"></div>
+  <div id="qresult" style="display:none;margin-top:18px" class="card"></div>
+  <div class="nav2"><button class="btn alt" onclick="go(8)">Back</button><button class="btn" onclick="go(10)">Try the scenario</button></div>
+</section>
+
+<!-- SCENARIO -->
+<section class="slide" data-t="Scenario">
+  <div class="eyebrow">Scenario practice &middot; The save</div>
+  <h2>It&rsquo;s 11:40 PM and someone just walked back in</h2>
+  <p class="lede">This one has no clock and no score. Wrong answers explain themselves and hand the moment back to you, so work it until it feels right. Watch her face. It tells you how you are doing before the feedback does.</p>
+
+  <div class="scene-wrap">
+    <svg class="scene" viewBox="0 0 700 380" role="img" aria-label="A Cookie Crew member behind the register as a customer approaches the counter">
+      <defs>
+        <linearGradient id="wallG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#3A1355"/><stop offset="1" stop-color="#1D0729"/>
+        </linearGradient>
+        <linearGradient id="ctrG" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0" stop-color="#8A5A2B"/><stop offset="1" stop-color="#5C3A1B"/>
+        </linearGradient>
+        <radialGradient id="lampG"><stop offset="0" stop-color="#FFC93C" stop-opacity=".55"/><stop offset="1" stop-color="#FFC93C" stop-opacity="0"/></radialGradient>
+      </defs>
+
+      <rect width="700" height="380" fill="url(#wallG)"/>
+      <circle cx="150" cy="60" r="95" fill="url(#lampG)"/>
+      <circle cx="430" cy="45" r="80" fill="url(#lampG)"/>
+      <g stroke="#FFC93C" stroke-width="2">
+        <line x1="150" y1="0" x2="150" y2="30"/><line x1="430" y1="0" x2="430" y2="22"/>
+      </g>
+      <path d="M132 30 h36 l9 16 h-54 Z" fill="#FFC93C"/>
+      <path d="M414 22 h32 l8 15 h-48 Z" fill="#FFC93C"/>
+
+      <rect x="40" y="52" width="200" height="86" rx="9" fill="#160520" stroke="#7B3FA8" stroke-width="2.5"/>
+      <text x="140" y="80" text-anchor="middle" fill="#FFC93C" font-family="Fredoka,sans-serif" font-size="17" font-weight="600">WARM &middot; DELICIOUS</text>
+      <g fill="#E8C79A" opacity=".8" font-family="Space Mono,monospace" font-size="10">
+        <text x="62" y="103">CLASSIC CHUNK</text><text x="212" y="103" text-anchor="end">2.85</text>
+        <text x="62" y="120">DOUBLE CHOC</text><text x="212" y="120" text-anchor="end">2.85</text>
+      </g>
+      <rect x="280" y="70" width="130" height="8" rx="4" fill="#4A2A12"/>
+      <g><circle cx="305" cy="60" r="11" fill="#D9A566"/><circle cx="340" cy="60" r="11" fill="#C98A5E"/><circle cx="375" cy="60" r="11" fill="#D9A566"/></g>
+
+      <!-- WORKER -->
+      <g id="worker">
+        <path d="M120 262 q0-64 62-64 q62 0 62 64 Z" fill="#4A1D6A"/>
+        <path d="M152 262 v-52 q30-10 60 0 v52 Z" fill="#FFF6E9" opacity=".9"/>
+        <rect x="196" y="216" width="22" height="9" rx="2" fill="#FF3D8E"/>
+        <circle cx="182" cy="163" r="34" fill="#C98A5E"/>
+        <path d="M148 158 q0-40 34-40 q34 0 34 40 q-6-20-34-20 q-28 0-34 20 Z" fill="#2A1508"/>
+        <path d="M146 150 q36-26 72 0 l2-9 q-38-28-76 0 Z" fill="#FF3D8E"/>
+        <g id="wBrowL" class="face"><rect x="163" y="149" width="14" height="3.4" rx="1.7" fill="#2A1508"/></g>
+        <g id="wBrowR" class="face"><rect x="188" y="149" width="14" height="3.4" rx="1.7" fill="#2A1508"/></g>
+        <circle cx="170" cy="162" r="3.6" fill="#2A1508"/><circle cx="195" cy="162" r="3.6" fill="#2A1508"/>
+        <circle cx="162" cy="171" r="4.4" fill="#FF8FA8" opacity=".38"/><circle cx="203" cy="171" r="4.4" fill="#FF8FA8" opacity=".38"/>
+        <path id="wMouth" d="M-10,2 L10,2" transform="translate(182,176)" stroke="#2A1508" stroke-width="2.8" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <rect x="0" y="258" width="440" height="122" fill="url(#ctrG)"/>
+      <rect x="0" y="252" width="440" height="12" rx="3" fill="#A8703A"/>
+      <g><rect x="322" y="196" width="84" height="58" rx="7" fill="#241033" stroke="#7B3FA8" stroke-width="2"/>
+        <rect x="331" y="204" width="66" height="24" rx="3" fill="#3FD0F0" opacity=".55"/>
+        <g fill="#7B3FA8"><rect x="331" y="234" width="18" height="12" rx="2"/><rect x="355" y="234" width="18" height="12" rx="2"/><rect x="379" y="234" width="18" height="12" rx="2"/></g></g>
+
+      <!-- CUSTOMER -->
+      <g id="cust">
+        <path d="M470 380 q0-84 78-84 q78 0 78 84 Z" fill="#3FD0F0"/>
+        <path d="M548 296 v46" stroke="#2AA8C4" stroke-width="2.5"/>
+        <g id="bag"><rect x="614" y="316" width="46" height="56" rx="4" fill="#E8C79A" stroke="#B78F5C" stroke-width="2"/>
+          <path d="M614 330 h46" stroke="#B78F5C" stroke-width="2"/>
+          <circle cx="637" cy="350" r="10" fill="#4A1D6A" opacity=".28"/></g>
+        <path d="M604 320 q22-14 16-34" stroke="#C98A5E" stroke-width="11" fill="none" stroke-linecap="round"/>
+        <circle cx="548" cy="252" r="38" fill="#8D5524"/>
+        <g fill="#1A1008"><circle cx="522" cy="230" r="15"/><circle cx="548" cy="220" r="17"/><circle cx="574" cy="230" r="15"/><circle cx="536" cy="219" r="14"/><circle cx="561" cy="219" r="14"/></g>
+        <g id="cBrowL" class="face"><rect x="524" y="238" width="17" height="4" rx="2" fill="#1A1008"/></g>
+        <g id="cBrowR" class="face"><rect x="556" y="238" width="17" height="4" rx="2" fill="#1A1008"/></g>
+        <g id="cEyeL"><circle cx="533" cy="252" r="4.4" fill="#1A1008"/></g>
+        <g id="cEyeR"><circle cx="564" cy="252" r="4.4" fill="#1A1008"/></g>
+        <circle id="cCheekL" cx="524" cy="263" r="5.2" fill="#FF6B8A" opacity="0"/>
+        <circle id="cCheekR" cx="573" cy="263" r="5.2" fill="#FF6B8A" opacity="0"/>
+        <path id="cMouth" d="M-13,6 Q0,-4 13,6" transform="translate(548,269)" stroke="#1A1008" stroke-width="3.2" fill="none" stroke-linecap="round"/>
+      </g>
+
+      <!-- SPEECH BUBBLE -->
+      <g id="bub" opacity="0">
+        <rect x="360" y="14" width="326" height="86" rx="16" fill="#FFF6E9"/>
+        <path d="M534 100 l16 0 l-4 22 Z" fill="#FFF6E9"/>
+        <foreignObject x="374" y="26" width="298" height="66">
+          <div xmlns="http://www.w3.org/1999/xhtml" id="bubTxt"
+               style="font-family:Nunito,sans-serif;font-size:14.5px;line-height:1.4;color:#2A1508;font-weight:600"></div>
+        </foreignObject>
+      </g>
+    </svg>
+  </div>
+
+  <div class="posbody" style="margin-top:16px">
+    <div class="posstep" id="scStep">Step 1 of 4</div>
+    <div class="posq" id="scQ"></div>
+    <div class="keys" id="scKeys"></div>
+    <div class="fb" id="scFb"></div>
+    <div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap">
+      <button class="btn alt" onclick="scReset()" style="padding:10px 18px;font-size:13.5px">Start this scenario over</button>
+    </div>
+  </div>
+
+  <div class="nav2"><button class="btn alt" onclick="go(9)">Back</button><button class="btn" onclick="go(11)">Finish</button></div>
+</section>
+
+<!-- 11 DONE -->
+<section class="slide" data-t="You're set">
+  <div class="cover" style="padding-bottom:0">
+    <span class="badge">Onboarding complete</span>
+    <h2>You earned the cookie.</h2>
+    <p class="lede">Nine modules, one full register transaction, and a customer save. Put your name on it.</p>
+  </div>
+
+  <div class="certwrap">
+    <div class="certside">
+      <label class="nlabel" for="nameIn">Name on your badge</label>
+      <input id="nameIn" class="nin" type="text" maxlength="26" placeholder="Type your name" autocomplete="off">
+      <p class="nhint">This stays on your device. Nothing is sent anywhere.</p>
+      <div class="certmeta">
+        <div class="cmrow"><span>Course</span><b>CC-ONB-101</b></div>
+        <div class="cmrow"><span>Modules</span><b>9 of 9</b></div>
+        <div class="cmrow"><span>Duration</span><b>~20 min</b></div>
+        <div class="cmrow"><span>Completed</span><b id="dateOut"></b></div>
+      </div>
+      <button class="btn alt" onclick="window.print()" style="width:100%;margin-top:14px;padding:11px;font-size:13.5px">Print or save as PDF</button>
+    </div>
+
+    <div class="certbadge">
+      <svg viewBox="0 0 320 380" role="img" aria-label="Cookie Crew Day One completion badge">
+        <defs>
+          <radialGradient id="dough" cx=".38" cy=".32">
+            <stop offset="0" stop-color="#F0CE9B"/><stop offset=".62" stop-color="#DCA765"/><stop offset="1" stop-color="#BE8244"/>
+          </radialGradient>
+          <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#FFE08A"/><stop offset=".45" stop-color="#FFC93C"/><stop offset="1" stop-color="#D89600"/>
+          </linearGradient>
+          <linearGradient id="rib" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#FF3D8E"/><stop offset="1" stop-color="#B7215F"/>
+          </linearGradient>
+          <linearGradient id="shine" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#fff" stop-opacity="0"/>
+            <stop offset=".5" stop-color="#fff" stop-opacity=".42"/>
+            <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+          </linearGradient>
+          <clipPath id="clipCookie"><circle cx="160" cy="158" r="78"/></clipPath>
+          <path id="arcTop" d="M160,158 m-92,0 a92,92 0 0,1 184,0" fill="none"/>
+          <path id="arcBot" d="M160,158 m92,0 a92,92 0 0,1 -184,0" fill="none"/>
+        </defs>
+
+        <path d="M112 262 L96 372 L134 350 L160 372 L160 262 Z" fill="url(#rib)"/>
+        <path d="M208 262 L224 372 L186 350 L160 372 L160 262 Z" fill="#C41E68"/>
+
+        <g id="scallop"></g>
+        <circle cx="160" cy="158" r="112" fill="url(#gold)"/>
+        <circle cx="160" cy="158" r="104" fill="#4A1D6A"/>
+        <circle cx="160" cy="158" r="99" fill="none" stroke="#FFC93C" stroke-width="1.6" stroke-dasharray="3 5"/>
+
+        <text font-family="Fredoka,sans-serif" font-size="14.5" font-weight="600" fill="#FFC93C" letter-spacing="3.4">
+          <textPath href="#arcTop" startOffset="50%" text-anchor="middle">DAY ONE ONBOARDING</textPath>
+        </text>
+        <text font-family="Space Mono,monospace" font-size="11" fill="#E8C79A" letter-spacing="3.6">
+          <textPath href="#arcBot" startOffset="50%" text-anchor="middle">CERTIFIED COOKIE CREW</textPath>
+        </text>
+
+        <circle cx="160" cy="158" r="80" fill="#6B3F1D"/>
+        <circle cx="160" cy="158" r="78" fill="url(#dough)"/>
+        <g fill="#4E2A10" opacity=".92">
+          <circle cx="118" cy="126" r="7"/><circle cx="196" cy="120" r="5.6"/><circle cx="212" cy="168" r="6.4"/>
+          <circle cx="112" cy="184" r="5.4"/><circle cx="150" cy="214" r="6"/><circle cx="196" cy="206" r="4.8"/>
+          <circle cx="132" cy="158" r="4.2"/><circle cx="182" cy="150" r="3.8"/>
+        </g>
+        <g fill="#8A5A2B" opacity=".28">
+          <circle cx="140" cy="140" r="3"/><circle cx="176" cy="182" r="2.6"/><circle cx="204" cy="140" r="2.4"/><circle cx="124" cy="200" r="2.4"/>
+        </g>
+
+        <path d="M160 96 l5.4 11.6 12.6 1.6 -9.2 8.8 2.3 12.6 -11.1-6.1 -11.1 6.1 2.3-12.6 -9.2-8.8 12.6-1.6 Z" fill="#4A1D6A"/>
+        <text x="160" y="168" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="35" font-weight="700" fill="#3D1258">DAY ONE</text>
+        <text x="160" y="186" text-anchor="middle" font-family="Space Mono,monospace" font-size="9.5" fill="#6B3F1D" letter-spacing="2.6">COMPLETE</text>
+
+        <rect x="78" y="196" width="164" height="30" rx="5" fill="url(#rib)"/>
+        <path d="M78 196 l-14 15 14 15 Z" fill="#8E1849"/><path d="M242 196 l14 15 -14 15 Z" fill="#8E1849"/>
+        <text id="badgeName" x="160" y="216" text-anchor="middle" font-family="Fredoka,sans-serif" font-size="16" font-weight="600" fill="#fff">YOUR NAME</text>
+
+        <g clip-path="url(#clipCookie)"><rect id="glint" x="-140" y="60" width="70" height="200" fill="url(#shine)" transform="rotate(18 160 158)"/></g>
+      </svg>
+    </div>
+  </div>
+
+  <!-- MANAGER SEND-OFF -->
+  <div class="eyebrow" style="margin-top:44px">A word from your Store Operations Manager</div>
+  <div class="mgrwrap">
+    <div class="mgrchar" id="mgrChar">
+      <svg viewBox="0 0 200 246" role="img" aria-label="Marcus, Store Operations Manager">
+        <ellipse cx="100" cy="238" rx="70" ry="7" fill="rgba(0,0,0,.34)"/>
+        <path d="M36 238 q0-64 64-64 q64 0 64 64 Z" fill="#4A1D6A"/>
+        <path d="M78 176 q22 20 44 0 l0 20 -44 0 Z" fill="#FFF6E9"/>
+        <path d="M100 180 v34" stroke="#3A1354" stroke-width="2.5"/>
+        <circle cx="100" cy="200" r="2.6" fill="#3A1354"/><circle cx="100" cy="216" r="2.6" fill="#3A1354"/>
+        <rect x="118" y="198" width="34" height="15" rx="3" fill="#FFF6E9"/>
+        <text x="135" y="209" text-anchor="middle" font-family="Space Mono,monospace" font-size="7.5" fill="#3D1258">MARCUS</text>
+        <path d="M58 130 q-12 34 4 50 M142 130 q12 34-4 50" stroke="#A9714B" stroke-width="14" fill="none" stroke-linecap="round"/>
+        <path d="M84 152 q16 12 32 0 l0-22 -32 0 Z" fill="#A9714B"/>
+        <circle cx="100" cy="108" r="41" fill="#A9714B"/>
+        <path d="M64 116 q10 30 36 30 q26 0 36-30 q2 24-14 36 q-22 12-44 0 q-16-12-14-36 Z" fill="#2E1B10"/>
+        <path d="M59 104 q0-44 41-44 q41 0 41 44 q-4-24-41-24 q-37 0-41 24 Z" fill="#2E1B10"/>
+        <g id="mBrowL" class="face"><rect x="74" y="95" width="18" height="4.2" rx="2.1" fill="#2E1B10"/></g>
+        <g id="mBrowR" class="face"><rect x="108" y="95" width="18" height="4.2" rx="2.1" fill="#2E1B10"/></g>
+        <g id="mEyeL"><circle cx="83" cy="108" r="4.6" fill="#2E1B10"/><circle cx="84.6" cy="106.4" r="1.5" fill="#fff"/></g>
+        <g id="mEyeR"><circle cx="117" cy="108" r="4.6" fill="#2E1B10"/><circle cx="118.6" cy="106.4" r="1.5" fill="#fff"/></g>
+        <circle cx="72" cy="120" r="5.4" fill="#FF6B8A" opacity=".26"/><circle cx="128" cy="120" r="5.4" fill="#FF6B8A" opacity=".26"/>
+        <path id="mMouth" d="M-12,-3 Q0,10 12,-3" transform="translate(100,126)" stroke="#2E1B10" stroke-width="3" fill="none" stroke-linecap="round"/>
+        <g id="mWave" opacity="0"><circle cx="164" cy="98" r="4" fill="#3FD0F0"/><circle cx="176" cy="98" r="4" fill="#3FD0F0" opacity=".6"/><circle cx="188" cy="98" r="4" fill="#3FD0F0" opacity=".3"/></g>
+      </svg>
+      <div class="corpname">Marcus T.</div>
+      <div class="corprole">Store Operations Manager</div>
+    </div>
+
+    <div class="mgrmsg">
+      <div class="capbarwrap"><div class="capbar" id="capBar"></div></div>
+      <div class="captop">
+        <span class="capnum" id="capNum">1 / 15</span>
+        <label class="captog"><input type="checkbox" id="voToggle" checked> Voiceover</label>
+      </div>
+      <p class="captext" id="capText" aria-live="polite"></p>
+      <div class="capctl">
+        <button class="cbtn" onclick="voStep(-1)" id="voBack" aria-label="Previous line">&#9664;</button>
+        <button class="btn" id="voPlay" onclick="voToggledPlay()" style="padding:11px 26px;font-size:14px">Play</button>
+        <button class="cbtn" onclick="voStep(1)" aria-label="Next line">&#9654;</button>
+        <button class="cbtn" onclick="voRestart()" aria-label="Restart">&#8635;</button>
+      </div>
+      <p class="capnote" id="capNote"></p>
+      <details class="tscript">
+        <summary>Read the full transcript</summary>
+        <div id="tsBody"></div>
+      </details>
+    </div>
+  </div>
+
+
+  <div style="text-align:center;margin-top:34px"><button class="btn alt" onclick="go(0)">Start over</button></div>
+</section>
+
+
+</main>
+</div>
+
+<div class="drawer" id="drawer">
+  <div class="dpanel" style="position:relative">
+    <button class="dclose" onclick="closeDoc()" aria-label="Close">&times;</button>
+    <div class="eyebrow">Instructional design documentation</div>
+    <h3>Design document</h3>
+    <p style="color:rgba(255,246,233,.7);font-size:14px;margin-top:6px">The reasoning behind the module above. Included because the build is only half the work.</p>
+
+    <div class="dsec"><h4>Audience analysis</h4>
+      <ul>
+        <li>New Cookie Crew hires, largely 17 to 24, many in a first or second job, frequently students</li>
+        <li>Mobile-first. Assume this is read on a phone before a shift, not at a desk</li>
+        <li>High-turnover population. The first three shifts decide whether they stay</li>
+        <li>Onboarding is currently delivered in-store by a Manager in Training or Shift Leader mid-shift, so quality varies by who happens to be working</li>
+      </ul></div>
+
+    <div class="dsec"><h4>Business problem</h4>
+      <ul>
+        <li>Store-level onboarding is decentralized and delivered during live service, which makes it inconsistent store to store</li>
+        <li>Turnover in quick-service is high and concentrated in the first two weeks</li>
+        <li>Public employee feedback points to a gap between the support center and store teams, which is a communication problem before it is a training problem</li>
+      </ul></div>
+
+    <div class="dsec"><h4>ADDIE</h4>
+      <table>
+        <tr><th>Phase</th><th>What was done</th></tr>
+        <tr><td>Analyze</td><td>Reviewed Cookie Crew and MIT postings for task inventory, pulled values and origin from published careers content, reviewed public employee feedback for pain points</td></tr>
+        <tr><td>Design</td><td>Eight modules sequenced belonging first, then task. Objectives written to observable verbs. Practice placed before the written SOP, not after</td></tr>
+        <tr><td>Develop</td><td>Built as a single responsive HTML file so it runs on any phone with no app and no license cost. Production version would be authored in Rise or Storyline for SCORM tracking</td></tr>
+        <tr><td>Implement</td><td>Sent with the offer letter, before day one. Manager receives a matching one-page shift guide</td></tr>
+        <tr><td>Evaluate</td><td>Kirkpatrick 1 through 4, below</td></tr>
+      </table></div>
+
+    <div class="dsec"><h4>Evaluation plan</h4>
+      <table>
+        <tr><th>Level</th><th>Measure</th><th>Target</th></tr>
+        <tr><td>1 Reaction</td><td>Two-question pulse at completion</td><td>4.5 / 5</td></tr>
+        <tr><td>2 Learning</td><td>Knowledge check plus register certification on shift 2</td><td>90% certified by shift 2</td></tr>
+        <tr><td>3 Behavior</td><td>Manager observation checklist on shift 3</td><td>85% independent on register</td></tr>
+        <tr><td>4 Results</td><td>30-day and 90-day retention, register variance, order accuracy</td><td>Reduce 30-day exits</td></tr>
+      </table></div>
+
+    <div class="dsec"><h4>Activation and internal communications plan</h4>
+      <ul>
+        <li>Day minus 3: module link sent with the offer letter, one message, one link, no login</li>
+        <li>Day minus 1: reminder text plus the manager's shift guide pushed to the store</li>
+        <li>Day 0: manager confirms completion at check-in and assigns the named buddy</li>
+        <li>Day 3: certification prompt to the manager, completion logged to the LMS</li>
+        <li>Day 30: retention pulse to the new hire, results back to the district manager</li>
+        <li>Monthly: completion and 30-day retention by store reported to Operations Services, with a short newsletter highlighting the top three stores</li>
+      </ul></div>
+
+    <div class="dsec"><h4>Adult learning principles applied</h4>
+      <ul>
+        <li>Relevance first. The learner sees their own first shift before any policy content</li>
+        <li>Practice before reference. The register is simulated before the SOP is handed over</li>
+        <li>Immediate feedback on every interaction, with the reason, not just right or wrong</li>
+        <li>Autonomy. Self-paced, restartable, no forced linear lock</li>
+        <li>Psychological safety. Explicitly states what is not expected on day one</li>
+      </ul></div>
+
+    <div class="dsec"><h4>Production notes</h4>
+      <ul>
+        <li>Unofficial concept piece built as a work sample. Not affiliated with or endorsed by Insomnia Cookies</li>
+        <li>All illustration is original. No company logos, trademarks, or brand assets are reproduced</li>
+        <li>Palette is brand-adjacent, drawn from publicly described colors</li>
+        <li>Accessibility: keyboard navigable, reduced-motion respected, print stylesheet for the SOP</li>
+      </ul></div>
+  </div>
+</div>
+<script>
+const slides=[...document.querySelectorAll('.slide')];
+const seen=new Set([0]);
+let cur=0;
+
+/* ---------- nav ---------- */
+const nav=document.getElementById('nav');
+slides.forEach((s,i)=>{
+  const b=document.createElement('button');
+  b.innerHTML='<span class="dot">'+i+'</span><span class="lbl">'+s.dataset.t+'</span>';
+  b.onclick=()=>go(i); nav.appendChild(b);
+});
+function go(i){
+  if(typeof voHalt==='function')voHalt();
+  cur=i; seen.add(i);
+  slides.forEach((s,n)=>s.classList.toggle('live',n===i));
+  [...nav.children].forEach((b,n)=>{
+    b.classList.toggle('on',n===i);
+    b.classList.toggle('done',seen.has(n)&&n!==i);
+  });
+  const p=Math.round(seen.size/slides.length*100);
+  document.getElementById('pct').textContent=p+'%';
+  document.getElementById('moonArc').style.strokeDashoffset=264-(264*p/100);
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ---------- values ---------- */
+const VALUES=[
+ ['We are All Insomniacs','Everyone here is one, including you.','A regular comes in every Thursday at 1am. You learn their order. That is the whole value.'],
+ ['Dream Big','Imagination is what drives us forward.','You notice the delivery bags stage faster if you flip the shelf order. You tell your manager. It sticks.'],
+ ['Stay Hungry','Never settle for where you are today.','Shift three, you ask to learn the oven line instead of waiting to be assigned to it.'],
+ ['Bake to Perfection','Take pride in every interaction and detail.','A tray comes out uneven. Nobody would notice. You pull it anyway.'],
+ ['Do What\u2019s Different','Originality is the heart of what we do.','A customer cannot decide. Instead of listing the menu, you ask what they are in the mood for.'],
+ ['Indulge in Life','Life is short. Eat a cookie.','You take your break. You eat your shift cookie. This is a real value and it is not a joke.']
+];
+document.getElementById('vals').innerHTML=VALUES.map((v,i)=>
+ `<div class="vcard" onclick="this.classList.toggle('flip')" tabindex="0"
+    onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();this.classList.toggle('flip')}">
+   <div class="vinner">
+     <div class="vface vfront"><div class="vtag">Value ${i+1}</div><h3>${v[0]}</h3><p>${v[1]}</p></div>
+     <div class="vface vback"><div class="vtag">In the store</div><p>${v[2]}</p></div>
+   </div></div>`).join('');
+
+/* ---------- crew ---------- */
+function avatar(skin,hair,apron,style){
+  const h = style==='bun'
+    ? `<circle cx="50" cy="22" r="8" fill="${hair}"/><path d="M28 40 Q50 16 72 40 L72 34 Q50 12 28 34 Z" fill="${hair}"/>`
+    : style==='curly'
+    ? `<circle cx="34" cy="32" r="11" fill="${hair}"/><circle cx="50" cy="26" r="12" fill="${hair}"/><circle cx="66" cy="32" r="11" fill="${hair}"/>`
+    : style==='cap'
+    ? `<path d="M26 38 Q50 14 74 38 Z" fill="${hair}"/><rect x="24" y="36" width="52" height="7" rx="3.5" fill="${hair}"/>`
+    : `<path d="M28 42 Q28 16 50 16 Q72 16 72 42 L72 36 Q72 22 50 22 Q28 22 28 36 Z" fill="${hair}"/>`;
+  return `<svg width="96" height="96" viewBox="0 0 100 100" aria-hidden="true">
+    <circle cx="50" cy="50" r="48" fill="rgba(255,255,255,.06)"/>
+    <path d="M50 62 Q22 64 18 96 L82 96 Q78 64 50 62 Z" fill="${apron}"/>
+    <rect x="38" y="70" width="24" height="20" rx="3" fill="rgba(255,255,255,.22)"/>
+    <circle cx="50" cy="44" r="21" fill="${skin}"/>
+    ${h}
+    <circle cx="43" cy="44" r="2.7" fill="#2A1508"/><circle cx="57" cy="44" r="2.7" fill="#2A1508"/>
+    <path d="M43 53 Q50 59 57 53" stroke="#2A1508" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+    <circle cx="37" cy="50" r="3.4" fill="rgba(255,120,150,.3)"/><circle cx="63" cy="50" r="3.4" fill="rgba(255,120,150,.3)"/>
+  </svg>`;
+}
+const CREW=[
+ ['Cookie Crew','That is you','#C98A5E','#2A1508','#4A1D6A','bun','You greet, take orders, ring them up, bake, pack, and keep the place clean. You are the first person a customer sees and the last one they talk to.'],
+ ['Shift Leader','Runs the shift','#8D5524','#1A1008','#FF3D8E','curly','Runs the floor when the manager is not there, handles anything unusual, and owns the drawer. If something feels above your call, this is who you find.'],
+ ['Delivery Driver','Takes it to the door','#F1C27D','#5A3316','#3FD0F0','cap','Carries the whole promise out the door. Stage their orders in the order they leave, not the order they were rung in, and they will love you for it.'],
+ ['Store Ops Manager','Runs the store','#5C3A21','#0F0A06','#FFC93C','short','Hiring, scheduling, inventory, and the numbers. They approved your hire and they set your first-day schedule. Ask them anything about hours or pay.']
+];
+document.getElementById('crew').innerHTML=CREW.map(c=>
+ `<div class="crew">${avatar(c[2],c[3],c[4],c[5])}<h4>${c[0]}</h4><div class="crewrole">${c[1]}</div><p>${c[6]}</p></div>`).join('');
+
+/* ---------- itinerary ---------- */
+const TL=[
+ ['3:45 PM','Arrive and settle in','Come in the front. Ask for the manager on duty by name. You get your shirt, stash your bag, and meet the person who will be your buddy all shift.','Store Ops Manager'],
+ ['4:00 PM','Paperwork and the tour','Anything left on I-9, direct deposit, and Pay-on-Demand setup. Then a walk of all four zones so you know where things physically are.','Store Ops Manager'],
+ ['4:30 PM','Food safety and handwashing','Handwashing, glove use, allergen basics, and what to do if you drop something. Short, required, and the one part nobody skips.','Shift Leader'],
+ ['5:00 PM','Shadow the counter','You stand with your buddy and watch real orders. You are not ringing yet. Ask every question that occurs to you now, while it is quiet.','Your buddy'],
+ ['6:00 PM','Your first order','You take one walk-in order start to finish with your buddy beside you. Then another. Then you keep going as long as it feels okay.','Your buddy'],
+ ['7:00 PM','Break and a cookie','Thirty minutes off the floor. Yes, you get a cookie. Yes, it is free. This is on the schedule for a reason.','You'],
+ ['7:30 PM','The oven line','Trays, timers, and the scoop. You will bake with your buddy watching, not alone.','Your buddy'],
+ ['8:30 PM','Pack and stage','Boxes, tins, delivery bags, and checking an order against its ticket before it leaves.','Shift Leader'],
+ ['9:00 PM','Wrap up and check in','Fifteen minutes with your manager. What felt fine, what felt hard, what you want more of next shift. Then you go home.','Store Ops Manager']
+];
+document.getElementById('tl').innerHTML=TL.map(t=>
+ `<div class="tlrow"><div class="tltime">${t[0]}</div><h4>${t[1]}</h4><p>${t[2]}</p><span class="who">With: ${t[3]}</span></div>`).join('');
+
+/* ---------- register simulator ---------- */
+const POS=[
+ {q:'A customer walks in. What is the first thing you do?',
+  a:[['Greet them within five seconds, before they reach the counter',1,'Right. Greeting early is what turns a transaction into a welcome, and it also buys you time while they decide.'],
+     ['Wait until they are at the register and ready to order',0,'Not quite. A customer who stands unacknowledged decides they are an interruption. Greet on sight.'],
+     ['Finish wiping the counter first, then greet',0,'The counter can wait five seconds. A person standing in front of you cannot.']]},
+ {q:'They ask what is good tonight. What do you say?',
+  a:[['"What are you in the mood for, warm and gooey or something with a crunch?"',1,'Exactly. A question narrows it down faster than a list and it feels like help, not a script.'],
+     ['Read the full menu board out loud from the top',0,'That is a lot of information at once. Narrow it with a question first.'],
+     ['"Everything is good, honestly."',0,'True, but it does not help them decide. Give them a way to choose.']],
+  add:null},
+ {q:'They order six Classic Chocolate Chunk, warm. Ring it in. What do you do right after?',
+  a:[['Repeat the order back before moving on',1,'Yes. Repeating back catches nearly every wrong order while it is still free to fix.'],
+     ['Move straight to payment to keep the line moving',0,'Speed is good but a wrong order costs far more time than a five-second repeat back.'],
+     ['Ask if they want anything else, then total it',0,'Reasonable, but confirm what they said first. Accuracy before upsell.']],
+  add:['6x Classic Chocolate Chunk','16.99']},
+ {q:'They mention their friend has a nut allergy. What now?',
+  a:[['Stop and get a shift leader before continuing',1,'Correct, and this is the one step in the SOP with no judgment call in it. Allergies are never handled from memory.'],
+     ['Tell them which cookies you think are nut-free',0,'Never from memory. Even if you are right, this is not yours to answer. Get a shift leader.'],
+     ['Check the allergen sheet yourself and answer',0,'Closer, but still get the shift leader. The escalation is the procedure, not a suggestion.']]},
+ {q:'Cleared with the shift leader. They add a scoop of ice cream and pay with a twenty on an $19.48 total. What do you do with the change?',
+  a:[['Count the change back out loud before it leaves your hand',1,'Right. Counting aloud is what prevents nearly every shortage and overage, and it is fast once it is habit.'],
+     ['Hand over the fifty-two cents and say thank you',0,'That is where drawer variance comes from. Count it aloud, every time.'],
+     ['Drop it in the tip jar and ask if that is okay',0,'Never assume a tip. Count the change back and let them decide.']],
+  add:['1x Ice cream scoop','2.49']},
+ {q:'Order is baked, bagged, and ready. Last step before you hand it over?',
+  a:[['Check the bag against the ticket, then hand it over warm',1,'That is the whole job in one motion. Warm, correct, and out the door.'],
+     ['Hand it over and call the next customer',0,'One unchecked bag is one unhappy customer. Check against the ticket first.'],
+     ['Ask them to check it themselves',0,'That puts your job on the customer. Check it, then hand it over.']]}
+];
+let pi=0, items=[];
+function drawTicket(){
+  const t=document.getElementById('ticket');
+  if(!items.length){t.innerHTML='<div class="tempty">No items yet.<br>Ring the order to build the ticket.</div>';return}
+  const sub=items.reduce((s,i)=>s+parseFloat(i[1]),0);
+  const tax=sub*.07;
+  t.innerHTML=items.map(i=>`<div class="tline"><span>${i[0]}</span><span>$${i[1]}</span></div>`).join('')
+   +`<div class="tline" style="margin-top:8px"><span>Subtotal</span><span>$${sub.toFixed(2)}</span></div>`
+   +`<div class="tline"><span>Tax</span><span>$${tax.toFixed(2)}</span></div>`
+   +`<div class="tline tot"><span>TOTAL</span><span>$${(sub+tax).toFixed(2)}</span></div>`;
+}
+function drawPOS(){
+  if(pi>=POS.length){
+    document.getElementById('stepLbl').textContent='Complete';
+    document.getElementById('stepQ').textContent='Order closed out. That is a full walk-in transaction, start to finish.';
+    document.getElementById('keys').innerHTML='<button class="key" onclick="pi=0;items=[];drawTicket();drawPOS()">Run it again</button>';
+    document.getElementById('fb').className='fb';
+    return;
+  }
+  const s=POS[pi];
+  document.getElementById('stepLbl').textContent='Step '+(pi+1)+' of '+POS.length;
+  document.getElementById('stepQ').textContent=s.q;
+  document.getElementById('fb').className='fb';
+  document.getElementById('keys').innerHTML=s.a.map((o,n)=>`<button class="key" onclick="pick(${n})">${o[0]}</button>`).join('');
+}
+function pick(n){
+  const s=POS[pi], o=s.a[n], fb=document.getElementById('fb');
+  [...document.getElementById('keys').children].forEach((b,i)=>{
+    b.disabled=true;
+    if(i===n) b.classList.add(o[1]?'right':'wrong');
+    else if(s.a[i][1]) b.classList.add('right');
+  });
+  fb.className='fb show '+(o[1]?'good':'bad');
+  fb.textContent=o[2];
+  if(o[1]){
+    if(s.add){items.push(s.add);drawTicket()}
+    setTimeout(()=>{pi++;drawPOS()},1900);
+  } else {
+    setTimeout(()=>drawPOS(),2600);
+  }
+}
+drawPOS();drawTicket();
+
+/* ---------- SOP ---------- */
+const SOP=[
+ ['Greet','Acknowledge the customer <strong>within five seconds</strong> of them entering, even if you are mid-task.'],
+ ['Help them choose','If they are undecided, ask one narrowing question rather than reading the menu.'],
+ ['Enter the order','Ring items in the order the customer says them. Select warm or room temperature for every cookie.'],
+ ['Repeat it back','<strong>Read the full order back</strong> before you touch the total. This catches almost every error.'],
+ ['Check allergies','If any allergy is mentioned, <strong>stop and get a shift leader.</strong> Never answer from memory.'],
+ ['Confirm order type','Walk-in, pickup, or delivery. Delivery orders need name, address, and phone before payment.'],
+ ['Take payment','Card, cash, or app. For cash, <strong>count change back out loud</strong> before it leaves your hand.'],
+ ['Bake and pack','Send to the oven line. Pack in the correct box or bag. Warm orders go out last-in, first-out.'],
+ ['Verify and hand off','<strong>Check the bag against the ticket</strong>, then hand it over. Thank them by name if you have it.']
+];
+document.getElementById('sopsteps').innerHTML=SOP.map((s,i)=>
+ `<div class="sopstep"><div class="sopnum">${i+1}</div><div><p><strong>${s[0]}.</strong> ${s[1]}</p></div></div>`).join('');
+
+/* ---------- quiz ---------- */
+const QZ=[
+ ['Where did Insomnia Cookies start?',['A Philadelphia storefront in 2003','A UPenn dorm room in 2003','A food truck in 2005'],1,'A student wanted a warm cookie late at night and could not find one, so he started baking and delivering them himself.'],
+ ['A customer mentions a peanut allergy. What do you do?',['Check the allergen sheet and answer','Tell them which cookies you believe are safe','Stop and get a shift leader'],2,'Allergies always escalate. This is the one step with no judgment call in it.'],
+ ['What are the three things that make an order done?',['Fast, cheap, and correct','Warm, correct, and out the door','Baked, bagged, and paid'],1,'If any of the three is missing, the order goes back a zone before it goes to the customer.'],
+ ['When do you greet a customer who walks in?',['Within five seconds, before they reach the counter','Once they are at the register','After you finish your current task'],0,'A customer who stands unacknowledged decides they are an interruption.'],
+ ['What prevents most cash drawer shortages?',['Counting change back out loud','Recounting the drawer at close','Using card payments only'],0,'Counting aloud catches the error while the money is still in your hand.']
+];
+let score=0,answered=0;
+document.getElementById('quiz').innerHTML=QZ.map((q,i)=>
+ `<div class="qz"><h4>${i+1}. ${q[0]}</h4><div class="opts" id="q${i}">
+   ${q[1].map((o,n)=>`<button class="opt" onclick="ans(${i},${n})">${o}</button>`).join('')}
+  </div><div class="fb" id="qf${i}"></div></div>`).join('');
+function ans(i,n){
+  const q=QZ[i],box=document.getElementById('q'+i),fb=document.getElementById('qf'+i);
+  if(box.dataset.done)return; box.dataset.done=1; answered++;
+  [...box.children].forEach((b,x)=>{b.disabled=true;
+    if(x===q[2])b.classList.add('right'); else if(x===n)b.classList.add('wrong')});
+  const ok=n===q[2]; if(ok)score++;
+  fb.className='fb show '+(ok?'good':'bad');
+  fb.textContent=(ok?'Correct. ':'Not this one. ')+q[3];
+  if(answered===QZ.length){
+    const r=document.getElementById('qresult'); r.style.display='block';
+    r.innerHTML=`<h3>${score} of ${QZ.length}</h3><p>${
+      score===5?'All five. You are more prepared than you think. Bring the questions you still have to your buddy anyway.':
+      score>=3?'Solid. Look back at the ones you missed, then ask your buddy about them in the first ten minutes of your shift.':
+      'Worth another pass. Go back through modules 5 through 8 before your shift, and bring these questions to your buddy.'}</p>`;
+    r.scrollIntoView({behavior:'smooth',block:'center'});
+  }
+}
+
+
+/* ---------- scenario engine ---------- */
+const MOUTHS={
+  happy:'M-13,-4 Q0,11 13,-4', pleased:'M-11,-1 Q0,7 11,-1', neutral:'M-10,2 L10,2',
+  worried:'M-11,5 Q0,-2 11,5', upset:'M-13,6 Q0,-4 13,6', mad:'M-14,8 Q0,-6 14,8'
+};
+const BROWS={happy:[-7,-4],pleased:[-5,-3],neutral:[0,0],worried:[-13,-3],upset:[15,2],mad:[21,3]};
+const EYESQ={happy:.7,pleased:.85,neutral:1,worried:1.1,upset:.85,mad:.7};
+
+function setFace(who,mood){
+  const p=who==='c'?'c':'w';
+  const m=document.getElementById(p+'Mouth');
+  if(m)m.setAttribute('d',MOUTHS[mood]||MOUTHS.neutral);
+  const [a,dy]=BROWS[mood]||BROWS.neutral;
+  const bl=document.getElementById(p+'BrowL'), br=document.getElementById(p+'BrowR');
+  if(bl)bl.style.transform=`translateY(${dy}px) rotate(${a}deg)`;
+  if(br)br.style.transform=`translateY(${dy}px) rotate(${-a}deg)`;
+  if(p==='c'){
+    const s=EYESQ[mood]||1;
+    ['cEyeL','cEyeR'].forEach(id=>{const e=document.getElementById(id);if(e)e.style.transform=`scaleY(${s})`});
+    const o=(mood==='happy')?.55:(mood==='pleased')?.3:0;
+    ['cCheekL','cCheekR'].forEach(id=>{const e=document.getElementById(id);if(e)e.setAttribute('opacity',o)});
+  }
+}
+function say(t){
+  document.getElementById('bubTxt').textContent=t;
+  document.getElementById('bub').setAttribute('opacity',t?1:0);
+}
+
+const SC=[
+ {line:'\u201CHey. I just got this delivered and\u2026 yeah. This isn\u2019t right.\u201D',
+  mood:'upset', wmood:'neutral',
+  q:'She sets a delivery bag on the counter and waits. What do you say?',
+  a:[
+   ['\u201CHi, what can I get started for you?\u201D',0,
+    'She walked back in at 11:40 at night holding a bag. Greeting her like a fresh customer skips the thing that is obviously in front of you, and she has to explain herself from scratch. Acknowledge the bag first.'],
+   ['\u201CHi, I\u2019m sorry \u2014 looks like something went wrong. Tell me what happened.\u201D',1,
+    'Naming the problem before she has to is what takes the heat out of it. You have not promised her anything yet. You have only shown that you are paying attention, which is most of what she wanted.'],
+   ['\u201CDo you have your order number or receipt?\u201D',0,
+    'You will need this, but leading with it makes her feel processed instead of heard. Ask for the order number after you have acknowledged that something went wrong.']
+  ]},
+ {line:'\u201CI ordered a dozen. There\u2019s six in here. And they were cold when they showed up.\u201D',
+  mood:'upset', wmood:'worried',
+  q:'She explains the problem. What do you do next?',
+  a:[
+   ['Start remaking the six missing cookies right away',0,
+    'The instinct is good and the speed is real, but you are moving before you have confirmed the order or looped in a shift leader. Fix the wrong thing fast and now you have two problems instead of one.'],
+   ['Explain that delivery runs long after 11 on weekends',0,
+    'This is an explanation, and explanations sound exactly like excuses to a person holding a cold bag. It also answers a complaint she did not make. Confirm the facts first.'],
+   ['Repeat it back: \u201CA dozen ordered, six arrived, and they were cold. Is that right?\u201D',1,
+    'This does two jobs at once. It confirms you have the facts straight before anyone acts on them, and it proves to her that you were actually listening rather than waiting for your turn to talk.']
+  ]},
+ {line:'\u201CRight. So what are you going to do about it?\u201D',
+  mood:'mad', wmood:'worried',
+  q:'You have the facts confirmed. Six missing, order arrived cold. What now?',
+  a:[
+   ['Offer her a full refund on the spot',0,
+    'You do not have refund authority, and promising something you cannot personally deliver makes the next two minutes much worse than they needed to be. Get the shift leader.'],
+   ['Get a shift leader before promising anything',1,
+    'Correct, and this is the step people skip when they want to be helpful. Refunds, remakes, and comps are above your call. Getting the shift leader is not passing her off, it is the procedure, and it is what lets someone actually say yes to her.'],
+   ['Remake all twelve for free and apologize',0,
+    'Generous, and a shift leader may well decide exactly this. But it is not yours to give away, and if it turns out you cannot honor it, she has now been told no twice.']
+  ]},
+ {line:'\u201COkay. Yeah, that works. I\u2019ll wait.\u201D',
+  mood:'neutral', wmood:'pleased',
+  q:'Your shift leader approves a remake plus a credit, and the oven line is on it. What do you do while she waits?',
+  a:[
+   ['Hand her the receipt and let her wait quietly',0,
+    'Silence during a wait reads as being forgotten, and she has already been forgotten once tonight. Give her a number and check in.'],
+   ['Tell her roughly how long it will be, then check in once while she waits',1,
+    'A wait with a number attached feels about half as long as a wait with no information. And the single check-in is the part that turns a complaint into a regular, because it shows the attention did not stop once the problem was solved.'],
+   ['Apologize several more times while she waits',0,
+    'One good apology lands. Repeated apologies make the problem feel bigger than it is and put her in the position of reassuring you. Give her a time instead.']
+  ]}
+];
+
+let si=0;
+function scDraw(){
+  const keys=document.getElementById('scKeys'), fb=document.getElementById('scFb');
+  fb.className='fb';
+  if(si>=SC.length){
+    document.getElementById('scStep').textContent='Scenario complete';
+    document.getElementById('scQ').textContent='She waited, got her cookies warm, and left happy. That is the whole save.';
+    setFace('c','happy'); setFace('w','happy');
+    say('\u201CHonestly? Thanks for sorting that out.\u201D');
+    keys.innerHTML='<button class="key" onclick="scReset()">Run the scenario again</button>';
+    return;
+  }
+  const s=SC[si];
+  document.getElementById('scStep').textContent='Step '+(si+1)+' of '+SC.length;
+  document.getElementById('scQ').textContent=s.q;
+  setFace('c',s.mood); setFace('w',s.wmood); say(s.line);
+  keys.innerHTML=s.a.map((o,n)=>`<button class="key" onclick="scPick(${n})">${o[0]}</button>`).join('');
+}
+function scPick(n){
+  const s=SC[si], o=s.a[n], fb=document.getElementById('scFb');
+  const btns=[...document.getElementById('scKeys').children];
+  btns.forEach(b=>b.disabled=true);
+  btns[n].classList.add(o[1]?'right':'wrong');
+
+  if(o[1]){
+    fb.className='fb show good';
+    fb.innerHTML='<strong>That\u2019s the one.</strong> '+o[2];
+    setFace('c', si===SC.length-1?'happy':(si>=2?'neutral':'worried'));
+    setFace('w','pleased');
+    document.getElementById('worker').classList.add('lean');
+    setTimeout(()=>document.getElementById('worker').classList.remove('lean'),320);
+    const next=document.createElement('button');
+    next.className='btn'; next.style.cssText='margin-top:14px;padding:11px 22px;font-size:14px';
+    next.textContent = si===SC.length-1 ? 'See how it ends' : 'Continue';
+    next.onclick=()=>{si++;scDraw()};
+    fb.appendChild(document.createElement('div')).appendChild(next);
+  } else {
+    fb.className='fb show bad';
+    fb.innerHTML='<strong>Not this one.</strong> '+o[2];
+    setFace('c','mad'); setFace('w','worried');
+    say('\u201C\u2026\u201D');
+    const again=document.createElement('button');
+    again.className='btn alt'; again.style.cssText='margin-top:14px;padding:11px 22px;font-size:14px';
+    again.textContent='Try this step again';
+    again.onclick=()=>scDraw();
+    fb.appendChild(document.createElement('div')).appendChild(again);
+  }
+}
+function scReset(){
+  si=0;
+  const c=document.getElementById('cust');
+  c.classList.add('away');
+  setTimeout(()=>{c.classList.remove('away');scDraw()},420);
+}
+scDraw();
+
+
+
+/* ---------- certificate + corporate ---------- */
+(function(){
+  let s='';
+  for(let i=0;i<26;i++){
+    const a=i/26*Math.PI*2, x=160+Math.cos(a)*112, y=158+Math.sin(a)*112;
+    s+=`<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="11" fill="#FFC93C"/>`;
+  }
+  const el=document.getElementById('scallop'); if(el)el.innerHTML=s;
+})();
+
+const nameIn=document.getElementById('nameIn'), badgeName=document.getElementById('badgeName');
+if(nameIn){
+  nameIn.addEventListener('input',()=>{
+    const v=nameIn.value.trim();
+    badgeName.textContent = v ? v.toUpperCase() : 'YOUR NAME';
+    badgeName.setAttribute('font-size', v.length>18 ? 12 : v.length>13 ? 14 : 16);
+  });
+}
+
+/* ---------- manager voiceover + captions ---------- */
+const VO=[
+ "Congratulations, and welcome to the team. I'm Marcus, your Store Operations Manager, and I'll be with you on your first shift.",
+ "Before you close this out, let's recap what you covered. It's more than it might feel like.",
+ "You learned where Insomnia Cookies started, and what our six values look like on a real shift.",
+ "You met the four roles you'll be working alongside, and you know who to go to for what.",
+ "You walked the four zones of the store, and you know how an order moves from the counter to the door.",
+ "You completed a full walk-in transaction on the register, from the greeting through the handoff.",
+ "And you worked a customer recovery, including when to bring in a shift leader rather than decide on your own.",
+ "You also have the register SOP in writing. You are not expected to have it memorized. Use it.",
+ "Here is what comes next. Your first shift follows the itinerary you just reviewed, so nothing should catch you off guard.",
+ "On your second shift, I'll certify you on the register using that same SOP.",
+ "On your third, you'll move to the oven line with support. By your fourth, you'll be scheduled like the rest of the team.",
+ "Closing procedures come after that, once the basics feel routine.",
+ "One more thing, and I mean this sincerely. If anything in your store works differently than what you just saw, bring it to me.",
+ "That feedback goes to our Operations Services team, and this program gets updated from what stores report.",
+ "It is a real channel, and it is open to you from your first shift forward. Welcome aboard. I'll see you on your first day."
+];
+
+const synth = (typeof window!=='undefined' && window.speechSynthesis) ? window.speechSynthesis : null;
+let vi=0, voOn=false, voMode = synth ? 'voice' : 'caption', voTimer=null, mouthTimer=null, utt=null;
+
+function pickVoice(){
+  if(!synth) return null;
+  const vs=synth.getVoices().filter(v=>/^en/i.test(v.lang));
+  return vs.find(v=>/Google US English|Samantha|Aria|Jenny|Guy|Daniel/i.test(v.name)) || vs[0] || null;
+}
+if(synth) synth.onvoiceschanged=()=>{};
+
+function capRender(){
+  const t=document.getElementById('capText'); if(!t)return;
+  t.textContent=VO[vi];
+  document.getElementById('capNum').textContent=(vi+1)+' / '+VO.length;
+  document.getElementById('capBar').style.width=((vi+1)/VO.length*100)+'%';
+  document.getElementById('voBack').disabled = vi===0;
+}
+function mouthOn(){
+  const c=document.getElementById('mgrChar'); if(c)c.classList.add('speaking');
+  if(mouthTimer)return; let f=false;
+  mouthTimer=setInterval(()=>{
+    f=!f; const m=document.getElementById('mMouth');
+    if(m)m.setAttribute('d', f?'M-8,-1 Q0,11 8,-1':'M-12,-2 Q0,5 12,-2');
+  },165);
+}
+function mouthOff(){
+  clearInterval(mouthTimer); mouthTimer=null;
+  const c=document.getElementById('mgrChar'); if(c)c.classList.remove('speaking');
+  const m=document.getElementById('mMouth');
+  if(m)m.setAttribute('d','M-12,-3 Q0,10 12,-3');
+}
+function setPlayBtn(){
+  const b=document.getElementById('voPlay'); if(b)b.textContent = voOn ? 'Pause' : (vi===0?'Play':'Resume');
+}
+function note(msg){ const n=document.getElementById('capNote'); if(n)n.textContent=msg||''; }
+
+function runVoice(){
+  if(!synth){ voMode='caption'; return runCaption(); }
+  synth.cancel(); capRender();
+  utt=new SpeechSynthesisUtterance(VO[vi]);
+  const v=pickVoice(); if(v)utt.voice=v;
+  utt.rate=.96; utt.pitch=1.02; utt.volume=1;
+  utt.onend=()=>{ if(!voOn)return; if(vi<VO.length-1){vi++;runVoice()} else voFinish() };
+  utt.onerror=()=>{ voMode='caption'; note('Voice playback unavailable on this browser. Playing captions instead.'); runCaption(); };
+  synth.speak(utt);
+}
+function runCaption(){
+  capRender(); clearTimeout(voTimer);
+  const ms=VO[vi].split(/\s+/).length*365+900;
+  voTimer=setTimeout(()=>{ if(!voOn)return; if(vi<VO.length-1){vi++;runCaption()} else voFinish() },ms);
+}
+function voToggledPlay(){ voOn ? voPause() : voPlay(); }
+function voPlay(){
+  voOn=true; setPlayBtn(); mouthOn();
+  voMode = (document.getElementById('voToggle').checked && synth) ? 'voice' : 'caption';
+  note(voMode==='voice' ? 'Playing with voiceover. Turn it off for captions only.' : 'Captions only. No audio will play.');
+  voMode==='voice' ? runVoice() : runCaption();
+}
+function voPause(){ voOn=false; if(synth)synth.cancel(); clearTimeout(voTimer); mouthOff(); setPlayBtn(); }
+function voFinish(){ voOn=false; if(synth)synth.cancel(); clearTimeout(voTimer); mouthOff();
+  const b=document.getElementById('voPlay'); if(b)b.textContent='Play again';
+  note('End of message. Welcome aboard.');
+}
+function voRestart(){ voPause(); vi=0; capRender(); note(''); setPlayBtn(); }
+function voStep(d){ voPause(); vi=Math.min(Math.max(vi+d,0),VO.length-1); capRender(); note(''); setPlayBtn(); }
+function voHalt(){ voOn=false; if(synth)synth.cancel(); clearTimeout(voTimer); mouthOff(); setPlayBtn(); }
+
+(function(){
+  const ts=document.getElementById('tsBody');
+  if(ts) ts.innerHTML=VO.map(l=>'<p>'+l+'</p>').join('');
+  const tg=document.getElementById('voToggle');
+  if(tg) tg.addEventListener('change',()=>{ if(voOn){voPause();voPlay()} });
+  if(!synth){
+    if(tg){tg.checked=false;tg.disabled=true}
+    note('This browser does not support voiceover. Captions will play on their own.');
+  }
+  capRender(); setPlayBtn();
+})();
+
+document.getElementById('dateOut').textContent=new Date().toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'});
+
+/* ---------- misc ---------- */
+function openDoc(){document.getElementById('drawer').classList.add('open')}
+function closeDoc(){document.getElementById('drawer').classList.remove('open')}
+document.addEventListener('keydown',e=>{
+  if(e.key==='Escape')closeDoc();
+  if(e.target.tagName==='BUTTON')return;
+  if(e.key==='ArrowRight'&&cur<slides.length-1)go(cur+1);
+  if(e.key==='ArrowLeft'&&cur>0)go(cur-1);
+});
+
+go(0);
+</script>
+</body>
+</html>
